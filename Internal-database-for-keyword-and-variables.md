@@ -6,21 +6,21 @@ One table is a single Robot Dramework data object, data object here means a [tes
 
 Tables are created by scanning the files from the folder which is defined in the `robot_framework_workspace` parameter. Scanning will only take account the files which has the extension defined in the `robot_frameowrk_extension` parameter. Both of the parameters are located in the plugin `.sublime-settings` file.
 
-Scanning will parse the found files and will take account the ```*** Setting ***``` table imports. If  ```*** Setting ***``` table contains imports for resources, libraries and variable files, the scanning will create also a table for the import objects in the database. 
+Scanning will parse the found files and will take account the ```*** Setting ***``` table imports. If  ```*** Setting ***``` table contains imports for resources, libraries and variable files, the scanning will create also a table for the imported objects in the database. 
 
 Currently scanning does not take account the Test/Suite/Global variables declared in the test data. Also scanning does not take account libraries dynamically imported in the test data. Also currently plugin is only able to parse libraries defined in Python. 
 
 Data for the table is always read from the file located in the file system and it is newer read from the Sublime Text buffer. 
 
 ## Index
-One index contains all the keyword and variables which are visible for the single data object. Visible means all the keywords and variables which the data object has defined in ```*** Keyword ***``` and ```*** Variables ***``` tables and all the keyword and variables which it has imported from other `resources, ``libraries` and `variable` files.
+One index contains all the keyword and variables which are visible for the single data object. Visible means all the keywords and variables which the data object has defined in ```*** Keyword ***``` and ```*** Variables ***``` tables and all the keyword and variables which it has imported from other `resources`, `libraries` and `variable` files.
 
 Example if `resoruce` has defined two keywords called `Keyword 1` and `Keyword 2`. Also `resource` has also imported the [String](http://robotframework.org/robotframework/latest/libraries/String.html) library. Then the index will contain all the keywords from the `String` and `BuiltIn` library and the `Keyword 1` and `Keyword 2` which the `resource` itself has defined. Also index will contain the default Robot Framework variables like `${SPACE}` or `${EMPTY}`.
 
-Also index contains information, which table the keyword is imported from. This is used when user jumps the keyword source or wants to the see the keyword documentation.
+Also index contains information, from which table the keyword is imported from. This is used when jump to the keyword source is done or the keyword documentation is displayed.
 
 ## Open_tab
-`open_tab` has two purposes. It keeps track which Robot data file is open and which keyword are variables are available for the particular data file. 
+`open_tab` has two purposes. It keeps track which Robot data file is current active in the Sublime Text and which keywords and variables are available for currently active tab. 
 
 # Creating the internal database
 There are two ways to create database: 
@@ -29,7 +29,7 @@ There are two ways to create database:
 2. Create `tables` in `index` separately
 
 ## Robot Framework: Create Database
-The `Robot Framework: Create Database` command is the easiest way to maintain the database. The `Robot Framework: Create Database` command  will always create the database from scratch. This means that all data is erased from database and `table` and `index` files are recreated for each time. The downside is time taken in this operation, which gets longer when the keyword and data object amount goes up. In performance testing, using my PC and set of data which contains +3000 keywords and 300 test/resource/libraries, the time to create database from scratch is somewhere between 3-4 minutes long. But if the keyword amount is under 1000 and you have 10 - 40 test/resource/libraries in use, creating the database from scratch is a good option.
+The `Robot Framework: Create Database` command is the easiest way to maintain the database. The `Robot Framework: Create Database` command  will always create the database from scratch. This means that all data is erased from database and `table` and `index` files are created for each time. The downside is time taken in this operation, which gets longer when the keyword and data object amount goes up. In performance testing, using my PC and set of data which contains +3000 keywords and 300 test/resource/libraries, the time to create database from scratch is somewhere between 3-4 minutes long. But if the keyword amount is under 1000 and you have 10 - 40 test/resource/libraries in use, creating the database from scratch is a good option.
 
 The creation of database tables, in the above data set, takes about 5 seconds and rest of the time is consumed to create the database index for each data object. Creation of the tables is disk depended operation and index creation is CPU depended operation and therefore the time with your hardware may wary a lot too. 
 
@@ -43,4 +43,4 @@ The `Robot Framework: Create Database Table From Active Tab` command creates the
 The `Robot Framework: Create Database Index From Active Tab` command creates a index for the tab which is currently active in the Sublime Text. This command is meant to be used when user opens a new tab or has use the `Robot Framework: Create Database Table From Active Tab` command  and want to get the `keyword` and `variable` completion to work in the active tab.
 
 ## Open_tab
-The `open_tab` information is automatically updated when new tab is opened. It is also updated automatically when the `Robot Framework: Create Database` and `Robot Framework: Create Database Index From Active Tab` command are run and therefore user should need to take any action to update the `open_tab` information in the database. 
+The `open_tab` information is automatically updated when new tab is opened. It is also updated automatically when the `Robot Framework: Create Database` and `Robot Framework: Create Database Index From Active Tab` command are run and therefore user should need to take any action to update the `open_tab` information in the database.
