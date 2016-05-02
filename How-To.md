@@ -2,6 +2,7 @@
 
 # Table of Contents
 1. [Project specific settings](Project_specific_settings)
+1. [Enable command_log API](Enable_command_log_API)
 
 # Project specific settings
 It is possible to configure Robot Framework Assistant settings separately
@@ -30,3 +31,18 @@ Please note that, if you want define project specific
 for each project. If it's not unique, then the database must be re-created
 from scratch, example by `Robot Framework: Create Database` command,
 each time when project is changed.
+
+# Enable command_log API
+If a problem is encountered, example that command does not work, it
+might be useful to enable the Sublime Text log_commands API. The
+log_commands API can be enabled by running the
+`Robot Framework: Enable Command Logging` from the
+[command palette](http://docs.sublimetext.info/en/latest/reference/command_palette.html)
+or be menu: **| Preferences | Package Settings | Robot Framework Assistant |
+Enable Command Logging |**
+
+When enabled all commands run from key bindings and the menu will be
+logged to the console.
+
+When enough information is gathered, restart Sublime to stop the
+log_commands API call to log command to the console.
