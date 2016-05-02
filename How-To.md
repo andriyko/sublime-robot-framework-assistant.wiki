@@ -1,8 +1,8 @@
 # How To Use Robot Framework Assistant plugin
 
 # Table of Contents
-1. [Project specific settings](project-specific-settings)
-1. [Enable command_log API](enable-command_log-api)
+1. [Project specific settings](How-To#project-specific-settings)
+1. [Enable command_log API](How-To#enable-command_log-api)
 
 # Project specific settings
 It is possible to configure Robot Framework Assistant settings separately
