@@ -3,6 +3,7 @@
 # Table of Contents
 1. [Project specific settings](How-To#project-specific-settings)
 1. [Enable command_log API](How-To#enable-command_log-api)
+1. [Keyword and variable completion](#Keyword_and_variable_completion)
 
 # Project specific settings
 It is possible to configure Robot Framework Assistant settings separately
@@ -48,3 +49,18 @@ logged to the console.
 When enough information is gathered, set the
 `robot_framework_log_commands` setting to `false` and running the
 `Robot Framework: Command Logging` again.
+
+# Keyword and variable completion
+The animation in below demonstrates an example for the keyword completion
+works when in the internal database is properly updated. Keyword
+completion is triggered automatically by the plugin. Also at the
+end keyword selected by pressing the `Enter`key.
+
+![Keyword completion](https://github.com/andriyko/sublime-robot-framework-assistant/wiki/pictures/keyword.gif)
+
+The animation in below demonstrates an example for the variable completion.
+The only difference in the keyword completion animation is that the
+variable completion is triggered after the `$` character, by pressing
+the `Ctrl+Space`
+
+![Variables completion](https://github.com/andriyko/sublime-robot-framework-assistant/wiki/pictures/var.gif)
