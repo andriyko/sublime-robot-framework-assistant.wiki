@@ -4,6 +4,7 @@
 1. [Project specific settings](How-To#project-specific-settings)
 1. [Enable command_log API](How-To#enable-command_log-api)
 1. [Keyword and variable completion](#Keyword_and_variable_completion)
+1. [Robot Framework Assistant context menu](#Robot_Framework_Assistant_context_menu)
 
 # Project specific settings
 It is possible to configure Robot Framework Assistant settings separately
@@ -64,3 +65,11 @@ variable completion is triggered after the `$` character, by pressing
 the `Ctrl+Space`
 
 ![Variables completion](https://github.com/andriyko/sublime-robot-framework-assistant/wiki/pictures/var.gif)
+
+# Robot Framework Assistant context menu
+It is possible to access Robot Framework Assistant commands, snippets,
+configuration and other feature by using the Robot Framework context menu.
+Context menu can be accessed from any Robot Framework data file.
+See an example from picture in below.
+
+![Context menu](https://github.com/andriyko/sublime-robot-framework-assistant/wiki/pictures/Context_menu.png)
