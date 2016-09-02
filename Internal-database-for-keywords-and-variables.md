@@ -64,10 +64,3 @@ index creation can be disabled by changing the
 `robot_framework_automatic_indexing` to `false` in the
 `Robot.sublime-settings` file.
 
-## Open_tab
-The `open_tab` information is automatically updated when new tab is
-opened. It is also updated automatically when the
-`Robot Framework: Create Database` and
-`Robot Framework: Create Database Index From Active Tab` command are run
-and therefore user should need to take any action to update the `open_tab`
-information in the database.
